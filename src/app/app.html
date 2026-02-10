@@ -1,0 +1,37 @@
+<div class="app-container">
+  <!-- Header -->
+  <header class="app-header">
+    <div class="container">
+      <div class="header-content">
+        <h1 class="logo">✨ ResumeAI</h1>
+        @if (apiKey()) {
+        <button (click)="clearApiKey()" class="btn btn-secondary">
+          Change API Key
+        </button>
+        }
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="container">
+      @if (!apiKey()) {
+      <div class="centered-card">
+        <app-api-key (apiKeySet)="setApiKey($event)"></app-api-key>
+      </div>
+      } @else if (resume()) {
+      <app-resume-preview></app-resume-preview>
+      } @else {
+      <app-input-section></app-input-section>
+      }
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="app-footer">
+    <div class="container text-center">
+      <p>Built with Angular & Gemini API • Runs entirely in your browser</p>
+    </div>
+  </footer>
+</div>
